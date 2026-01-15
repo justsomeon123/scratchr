@@ -60,35 +60,37 @@ impl eframe::App for ScratchR {
         }
 
         egui::TopBottomPanel::top("tabs").show(ctx, |ui| {
-            ui.horizontal(|ui| {
-                for (i, tab) in self.state.tabs.iter().enumerate() {
-                    let label = &tab.title;
-                    let response = ui.selectable_label(self.state.cur_tab == i, label);
-                    if response.clicked() {
-                        self.state.cur_tab = i;
-                    }
-
-                    if response.clicked_by(egui::PointerButton::Middle) {
-                        self.state.close_tab = Some(i);
-                    }
-
-                    response.context_menu(|ui| {
-                        if ui.button("Rename").clicked() {
-                            self.state.rename_tab = Some(i);
+            egui::ScrollArea::horizontal().show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    for (i, tab) in self.state.tabs.iter().enumerate() {
+                        let label = &tab.title;
+                        let response = ui.selectable_label(self.state.cur_tab == i, label);
+                        if response.clicked() {
+                            self.state.cur_tab = i;
                         }
 
-                        if ui.button("Close").clicked() {
+                        if response.clicked_by(egui::PointerButton::Middle) {
                             self.state.close_tab = Some(i);
                         }
-                    });
-                }
 
-                if ui.button("+").clicked() {
-                    let mut tab = states::Tab::default();
-                    tab.title = format!("Tab {}", self.state.tabs.len() + 1);
-                    self.state.tabs.push(tab);
-                    self.state.cur_tab = self.state.tabs.len() - 1;
-                }
+                        response.context_menu(|ui| {
+                            if ui.button("Rename").clicked() {
+                                self.state.rename_tab = Some(i);
+                            }
+
+                            if ui.button("Close").clicked() {
+                                self.state.close_tab = Some(i);
+                            }
+                        });
+                    }
+
+                    if ui.button("+").clicked() {
+                        let mut tab = states::Tab::default();
+                        tab.title = format!("Tab {}", self.state.tabs.len() + 1);
+                        self.state.tabs.push(tab);
+                        self.state.cur_tab = self.state.tabs.len() - 1;
+                    }
+                })
             });
         });
 
