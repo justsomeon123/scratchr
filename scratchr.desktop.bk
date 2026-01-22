@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=ScratchR
+Comment=Quick text editor
+Exec=scratchr
+Icon=notepad
+Terminal=false
+Type=Application
+MimeType=text/plain;
+Categories=TextEditor;Utility;
